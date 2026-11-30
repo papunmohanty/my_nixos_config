@@ -7,8 +7,11 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hyprpaper = {
+      url = "github:hyprwm/hyprpaper";
+    };
   };
-  outputs = { nixpkgs, home-manager, ...  }: {
+  outputs = { nixpkgs, home-manager, ...  }@inputs: {
     nixosConfigurations.nixos-test = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -18,6 +21,7 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
+            extraSpecialArgs = { inherit inputs; };
             users.pmo = import ./home.nix;
             backupFileExtension = "backup"; # This rename older app folder with <APP_NAME>.backup naming convension
           };

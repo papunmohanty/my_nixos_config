@@ -1,4 +1,4 @@
-{ config, pkgs, ...  }:
+{ config, pkgs, inputs, ...  }:
 
 {
   home.username = "pmo";
@@ -26,6 +26,7 @@
       preload = [ "~/.config/hypr/wallpapers/wallpaper1.jpg" ];
       wallpaper = [ "Virtual-1, ~/.config/hypr/wallpapers/wallpaper1.jpg" ];
     };
+    package = inputs.hyprpaper.packages.${pkgs.stdenv.hostPlatform.system}.hyprpaper;
   };
   home.file.".config/hypr".source = ./config/hypr;
 }
