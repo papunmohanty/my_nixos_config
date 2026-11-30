@@ -22,6 +22,10 @@
   };
   services.hyprpaper = {
     enable = true;
+    settings = {
+      preload = [ "~/.config/hypr/wallpapers/wallpaper1.jpg" ];
+      wallpaper = [ "Virtual-1, ~/.config/hypr/wallpapers/wallpaper1.jpg" ];
+    };
   };
   home.file.".config/hypr".source = ./config/hypr;
 }
