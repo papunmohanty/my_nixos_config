@@ -20,5 +20,8 @@
       fi
     '';
   };
+  services.hyprpaper = {
+    enable = true;
+  };
   home.file.".config/hypr".source = ./config/hypr;
 }
