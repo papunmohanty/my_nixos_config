@@ -1,4 +1,4 @@
-# Prerequisite
+# Prerequisites
 1. NixOS should be installed
 2. Bootstrap configuration should have been generated using following command
    ```bash
