@@ -46,6 +46,7 @@
       helix
       vscode
       fastfetch
+      starship
     ];
   };
 
