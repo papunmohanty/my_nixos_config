@@ -4,6 +4,9 @@
   home.username = "pmo";
   home.homeDirectory = "/home/pmo";
   home.stateVersion = "26.05";
+  programs.quickshell = {
+    enable = true;
+  };
   programs.bash = {
     enable = true;
     shellAliases = {
@@ -30,7 +33,9 @@
   home.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-code
+    nerd-fonts.iosevka
     font-awesome
+    material-symbols
   ];
   services.hyprpaper = {
     enable = true;
@@ -43,4 +48,5 @@
   home.file.".config/hypr".source = ./config/hypr;
   home.file.".config/starship".source = ./config/starship;
   home.file.".config/vim".source = ./config/vim;
+  home.file.".config/quickshell".source = ./config/quickshell;
 }
