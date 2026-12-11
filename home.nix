@@ -16,9 +16,15 @@
     '';
     initExtra = ''
       if [[ $- == *i* ]]; then
+        export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+        eval "$(starship init bash)"
         fastfetch
       fi
     '';
+  };
+  programs.starship = {
+    enable = true;
+    enableBashIntegration = true;
   };
   fonts.fontconfig.enable = true;
   home.packages = with pkgs; [
@@ -35,4 +41,5 @@
     package = inputs.hyprpaper.packages.${pkgs.stdenv.hostPlatform.system}.hyprpaper;
   };
   home.file.".config/hypr".source = ./config/hypr;
+  home.file.".config/starship".source = ./config/starship;
 }
