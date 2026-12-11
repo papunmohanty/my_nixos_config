@@ -22,7 +22,7 @@
       fi
     '';
   };
-  program.starship = {
+  programs.starship = {
     enable = true;
     enableBashIntegration = true;
   };
